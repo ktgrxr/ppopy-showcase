@@ -1,0 +1,16 @@
+{
+  "schema_version": "synthetic-stub-v1",
+  "production_enabled": false,
+  "mode": "development_preview",
+  "variables": {
+    "slot.example_a": {"type": "categorical", "consumer_question_allowed": true}
+  },
+  "cards": [
+    {
+      "card_id": "SYN-001",
+      "title": "Synthetic Routine Card Example",
+      "observable_inputs": ["slot.example_a"],
+      "action": "keep"
+    }
+  ]
+}

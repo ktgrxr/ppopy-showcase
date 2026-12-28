@@ -1,0 +1,10 @@
+{
+  "kind": "synthetic_course_routine",
+  "day": "2026-01-01",
+  "uses": [
+    {"id": "demo-cleanser-01", "name": "Synthetic Gel Cleanser", "role": "cleanser", "schedule": "evening"},
+    {"id": "demo-lotion-01", "name": "Synthetic Barrier Lotion", "role": "moisturizer", "schedule": "morning"},
+    {"id": "demo-sunscreen-01", "name": "Synthetic Daily Sunscreen", "role": "sunscreen", "schedule": "morning"}
+  ],
+  "context": {"goal": "review", "concern": "none"}
+}

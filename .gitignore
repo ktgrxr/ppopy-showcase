@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Runtime outputs, local DBs, tokens, and model artifacts
+outputs/
+*.sqlite
+*.sqlite3
+*.db
+*.token
+*tokens*.json
+local_catalog*.json
+checkpoints/
+*.safetensors
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+!*/*.env.example
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ppopy 데모</title>
+<style>
+  body{font:1rem/1.6 system-ui,sans-serif;color:#112e45;background:#f2f7fa;margin:0;padding:2rem 1rem}
+  main{max-width:42rem;margin:auto}section{background:white;border:1px solid #d4e2ed;padding:1rem 1.5rem;margin:1rem 0;border-radius:.65rem}
+  h1,h2{line-height:1.2}input,select,button{font:inherit;padding:.4rem;margin:.2rem;border-radius:.3rem;border:1px solid #7190a6}
+  button{background:#174f78;color:white}button:disabled{opacity:.55} output{display:block}
+</style>
+<main>
+  <h1>ppopy 데모</h1>
+  <p>가상 제품과 일정으로 루틴 검토와 스마트 미러를 시연합니다. 데모는 브라우저에서만 실행됩니다.</p>
+  <section>
+    <h2>제품 검색</h2>
+    <label for="search">제품 이름</label><input id="search" type="search">
+    <label for="products">검색 결과</label><select id="products"></select>
+    <button id="review">루틴 검토</button>
+  </section>
+  <section>
+    <h2>사용자 승인</h2>
+    <output id="result" aria-live="polite">제품을 선택해 주세요.</output>
+    <button id="approve" disabled>미러에 표시</button>
+  </section>
+  <section>
+    <h2>스마트 미러</h2>
+    <output id="mirror" aria-live="polite">승인된 브리핑이 없습니다.</output>
+  </section>
+</main>
+
+<script>
+const products = [
+  {id:'demo-cleanser', name:'가상 젤 클렌저'},
+  {id:'demo-lotion', name:'가상 보습 로션'},
+  {id:'demo-sunscreen', name:'가상 선크림'},
+];
+const byId = id => document.getElementById(id);
+const search = byId('search');
+const selection = byId('products');
+const review = byId('review');
+const approval = byId('approve');
+const result = byId('result');
+const mirror = byId('mirror');
+let reviewedProduct;
+
+function resetReview() {
+  reviewedProduct = undefined;
+  approval.disabled = true;
+  result.textContent = '제품을 선택해 주세요.';
+}
+
+function filterProducts() {
+  resetReview();
+  const query = search.value.trim().toLowerCase();
+  const matches = products.filter(product => product.name.toLowerCase().includes(query));
+  selection.replaceChildren(...matches.map(product => new Option(product.name, product.id)));
+  review.disabled = matches.length === 0;
+  if (review.disabled) result.textContent = '검색 결과가 없습니다.';
+}
+
+search.addEventListener('input',filterProducts);
+selection.addEventListener('change',resetReview);
+review.addEventListener('click',()=>{
+  reviewedProduct = products.find(product => product.id === selection.value);
+  if (!reviewedProduct) return;
+  result.textContent = reviewedProduct.name+'의 가상 루틴을 확인했습니다. 승인하면 데모 미러에 표시됩니다.';
+  approval.disabled = false;
+});
+approval.addEventListener('click',()=>{
+  if (!reviewedProduct) return;
+  mirror.textContent = reviewedProduct.name+' · 흐린 날 · 오후 산책 (합성 데이터)';
+  approval.disabled = true;
+});
+filterProducts();
+
+</script>
+</html>
