@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from typing import Literal
 
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -80,6 +80,11 @@ def create_app(hub=None, *, catalog=None, daily_service=None):
 
     mirror_dir = ROOT / "smart-mirror"
     if mirror_dir.is_dir():
+        @app.get("/mirror", include_in_schema=False)
+        async def mirror_entry():
+            # The root static mount otherwise consumes the slashless path as a 404.
+            return RedirectResponse(url="/mirror/", status_code=307)
+
         app.mount("/mirror", StaticFiles(directory=str(mirror_dir), html=True), name="smart-mirror-ui")
 
     static_dir = ROOT / "demo"
