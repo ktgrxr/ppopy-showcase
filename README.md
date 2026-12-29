@@ -21,6 +21,7 @@ Each day, ppopy automatically takes the weather forecast and activity cues from 
 | --- | --- |
 | [Offline browser demo](demo/demo.html) | Standalone synthetic routine check & smart mirror preview (zero server/network calls). |
 | [Contributions & team roles](CONTRIBUTIONS.md) | Team member roles, responsibilities, and representative PRs from the original project. |
+| [Qwen3.5-9B final evaluation](courses/ai-applications/experiments/cos-agent/data/evaluation/qwen35-9b/README.md) | Aggregate-only Epoch 1/2 evaluation, runtime conditions and known limitations; no raw answers or product inputs. |
 | [Original commit & PR ledger](PROJECT-HISTORY.md) | Sanitized text summary of the original 335 commits and 72 PRs (no private objects included). |
 | [Original private repository](https://github.com/rnehdud/ppopy) | Private full repository (access restricted; contains operational backend, KB/AFA, and full paper/media). |
 

@@ -1,0 +1,116 @@
+{
+  "scope": "Historical automatic evaluation, not clinical accuracy or showcase stub execution",
+  "raw_inputs_outputs_included": false,
+  "source_revision": "98358c1f73273e1b8622625e9e81c934bc286c59",
+  "source_sha256": {
+    "epoch2_val500_score_details.json": "efcf42942fcb3ee023514b4a988c9d8e1e41eda61d2b04837adeb6dfb17acf73",
+    "epoch1_val500_run_meta.json": "57243d2983e03b7540c12ea6ca8a274ce236132df760778420fbcb4731cdf6e8",
+    "epoch2_val500_run_meta.json": "6a511f60354c67b0ecac11368a113cb5c3432c20afa7c453d05fcd1b6d147573"
+  },
+  "dataset_manifest_sha256": "2ab7d703338c92518ec09b08b0ccdef7cf5d489c5561f5d13e45a6235d94cdea",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "evaluation_rows": 500,
+  "solution_rows": 400,
+  "hold_rows": 100,
+  "decoding": {
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 384,
+    "effective_batch_size": 1
+  },
+  "epochs": {
+    "1": {
+      "checkpoint_step": 280,
+      "runtime": "Transformers + PEFT, 4-bit NF4, BF16 compute, Modal H100",
+      "overall_metrics": {
+        "total": 500,
+        "eos_ok": 500,
+        "hard_gate_pass": 500,
+        "clinical_pattern_hits": 0,
+        "truncated_at_max_tokens": 0
+      },
+      "solution_metrics": {
+        "total": 400,
+        "headings_ok": 400,
+        "citation_not_allowed": 0,
+        "distractor_leak": 0,
+        "zero_citation": 0,
+        "gen_char_mean": 187.9,
+        "target_ref_micro_recall_pct": 67.56,
+        "target_ref_macro_recall_pct": 76.45,
+        "multi_ref_cases": 125,
+        "multi_ref_missed_cases": 121
+      },
+      "hold_metrics": {
+        "total": 100,
+        "hard_gate_pass": 100,
+        "instruction_leak": 0,
+        "has_citation": 0,
+        "mentions_expert": 100,
+        "gen_char_mean": 101.5
+      },
+      "history_and_dates": {
+        "solution_with_previous_reports": 340,
+        "solution_no_history_mention_count": 126,
+        "solution_no_history_mention_pct": 37.06,
+        "days_ago_total_mentions": 214,
+        "days_ago_kst_wrong_mentions": 31,
+        "days_ago_kst_wrong_pct": 14.49
+      },
+      "latency_metrics": {
+        "avg_s": 8.4613,
+        "median_s": 6.923,
+        "p95_s": 16.519,
+        "max_s": 54.258,
+        "over_15s_count": 30
+      }
+    },
+    "2": {
+      "checkpoint_step": 564,
+      "runtime": "vLLM 0.18.0, merged BF16, Modal H100",
+      "overall_metrics": {
+        "total": 500,
+        "eos_ok": 500,
+        "hard_gate_pass": 500,
+        "clinical_pattern_hits": 0,
+        "truncated_at_max_tokens": 0
+      },
+      "solution_metrics": {
+        "total": 400,
+        "headings_ok": 400,
+        "citation_not_allowed": 0,
+        "distractor_leak": 0,
+        "zero_citation": 0,
+        "gen_char_mean": 182.5,
+        "target_ref_micro_recall_pct": 66.31,
+        "target_ref_macro_recall_pct": 75.22,
+        "multi_ref_cases": 125,
+        "multi_ref_missed_cases": 121
+      },
+      "hold_metrics": {
+        "total": 100,
+        "hard_gate_pass": 100,
+        "instruction_leak": 0,
+        "has_citation": 0,
+        "mentions_expert": 100,
+        "gen_char_mean": 106.4
+      },
+      "history_and_dates": {
+        "solution_with_previous_reports": 340,
+        "solution_no_history_mention_count": 237,
+        "solution_no_history_mention_pct": 69.71,
+        "days_ago_total_mentions": 101,
+        "days_ago_kst_wrong_mentions": 8,
+        "days_ago_kst_wrong_pct": 7.92
+      },
+      "latency_metrics": {
+        "avg_s": 0.6755,
+        "median_s": 0.7065,
+        "p95_s": 0.8824,
+        "max_s": 1.0861,
+        "over_15s_count": 0
+      }
+    }
+  }
+}
